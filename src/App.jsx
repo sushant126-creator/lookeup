@@ -12,6 +12,8 @@ import RecentSearches from "./components/RecentSearches";
 import CommandPalette from "./components/CommandPalette";
 import Logo from "./components/Logo";
 import SkeletonCard from "./components/SkeletonCard";
+import AccountMenu from "./components/AccountMenu";
+import { Link } from "react-router-dom";
 
 export default function App() {
   const [query, setQuery] = useState("");
@@ -113,33 +115,40 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
-      {/* HERO: nav + heading + search */}
-      <section className="hero-bg text-white">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-8">
-            <a href="/" className="flex items-center gap-2">
-              <Logo size={30} />
-              <span className="text-xl font-bold tracking-tight">LookeUp</span>
-            </a>
-            <div className="hidden gap-6 text-sm font-medium tracking-wide md:flex">
-              <a href="/" className="text-white/70 hover:text-white">SEARCH</a>
-              <a href="#sources" className="hover:text-white/80">SOURCES</a>
-              <a href="#about" className="hover:text-white/80">ABOUT</a>
-            </div>
-          </div>
+    <div>
+      <section>
+ <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+  <div className="flex items-center gap-8">
+    <Link to="/" className="flex items-center gap-2">   {/* <- here */}
+      <Logo size={30} />
+      <span className="text-xl font-bold tracking-tight">LookeUp</span>
+    </Link>
+    
+    <div className="hidden gap-6 text-sm font-medium tracking-wide md:flex">
+      <Link to="/search" className="text-white/70 hover:text-white">
+        SEARCH
+      </Link>
+      <Link to="/sources" className="hover:text-white/80">
+        SOURCES
+      </Link>
+      <Link to="/about" className="hover:text-white/80">
+        ABOUT
+      </Link>
+    </div>
+  </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setPaletteOpen(true)}
-              className="rounded-full border border-white/30 px-3 py-1.5 text-sm text-white/90 transition hover:bg-white/10"
-            >
-              Ctrl K
-            </button>
-            <ThemeToggle />
-            <SettingsPanel />
-          </div>
-        </nav>
+  <div className="flex items-center gap-2">
+    <button
+      onClick={() => setPaletteOpen(true)}
+      className="rounded-full border border-white/30 px-3 py-1.5 text-sm text-white/90 transition hover:bg-white/10"
+    >
+      Ctrl K
+    </button>
+    <ThemeToggle />
+    <SettingsPanel />
+    <AccountMenu />
+  </div>
+</nav>
 
         <div
           className={`relative mx-auto max-w-5xl px-6 text-center transition-all duration-300 ${
