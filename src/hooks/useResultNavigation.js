@@ -1,23 +1,20 @@
 import { useEffect, useState } from "react";
 
 export function useResultNavigation(results, searchRef) {
-  const [nav, setNav] = useState({ index: -1, results });
+  // A string that changes whenever the result list changes
+  const key = results.map((r) => `${r.source}-${r.id}`).join("|");
 
-  // If the results changed, the old highlight no longer applies
-  const index = nav.results === results ? nav.index : -1;
+  const [nav, setNav] = useState({ key, index: -1 });
 
-  const setIndex = (updater) =>
-    setNav((prev) => {
-      const current = prev.results === results ? prev.index : -1;
-      const next = typeof updater === "function" ? updater(current) : updater;
-      return { index: next, results };
-    });
+  // If the list changed, the old highlight no longer applies
+  const index = nav.key === key ? nav.index : -1;
 
   useEffect(() => {
     function onKeyDown(e) {
       const typing = document.activeElement === searchRef.current;
 
-      if (e.key === "/" && !typing && !["INPUT", "TEXTAREA"].includes(e.target.tagName)) {
+      // "/" focuses the search box
+      if (e.key === "/" && !["INPUT", "TEXTAREA"].includes(e.target.tagName)) {
         e.preventDefault();
         searchRef.current?.focus();
         return;
@@ -27,21 +24,21 @@ export function useResultNavigation(results, searchRef) {
 
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        setIndex((i) => Math.min(i + 1, results.length - 1));
+        setNav({ key, index: Math.min(index + 1, results.length - 1) });
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setIndex((i) => Math.max(i - 1, 0));
+        setNav({ key, index: Math.max(index - 1, 0) });
       } else if (e.key === "Enter" && index >= 0 && typing) {
         e.preventDefault();
         window.open(results[index].url, "_blank", "noopener,noreferrer");
       } else if (e.key === "Escape") {
-        setIndex(-1);
+        setNav({ key, index: -1 });
       }
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [results, index, searchRef]);
+  }, [results, index, key, searchRef]);
 
   return index;
 }

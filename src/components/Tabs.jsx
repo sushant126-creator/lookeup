@@ -4,7 +4,7 @@ export default function Tabs({ sources, active, onChange, counts }) {
   const tabs = [{ id: "all", label: "All" }, ...sources];
 
   return (
-    <div className="mt-6 flex flex-wrap gap-2" role="tablist">
+    <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter results by source">
       {tabs.map((tab) => {
         const isActive = active === tab.id;
         return (

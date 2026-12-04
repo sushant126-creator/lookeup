@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 export default function CommandPalette({ open, onClose, commands }) {
   if (!open) return null;
@@ -8,10 +8,12 @@ export default function CommandPalette({ open, onClose, commands }) {
 function PaletteInner({ onClose, commands }) {
   const [filter, setFilter] = useState("");
   const [index, setIndex] = useState(0);
-  const inputRef = useRef(null);
 
   const filtered = useMemo(
-    () => commands.filter((c) => c.label.toLowerCase().includes(filter.toLowerCase())),
+    () =>
+      commands.filter((c) =>
+        c.label.toLowerCase().includes(filter.toLowerCase())
+      ),
     [commands, filter]
   );
 
@@ -23,7 +25,7 @@ function PaletteInner({ onClose, commands }) {
   function onKeyDown(e) {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setIndex((i) => filtered.length === 0 ? -1 : Math.min(i + 1, filtered.length - 1));
+      setIndex((i) => Math.min(i + 1, filtered.length - 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setIndex((i) => Math.max(i - 1, 0));
@@ -36,10 +38,6 @@ function PaletteInner({ onClose, commands }) {
   }
 
   return (
-    // ...same JSX as before, with two changes:
-    // 1. on the <input>, replace onChange with:
-    //      onChange={(e) => { setFilter(e.target.value); setIndex(0); }}
-    // 2. add autoFocus to the <input>
     <div
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-4 pt-[15vh]"
       onClick={onClose}
@@ -52,7 +50,6 @@ function PaletteInner({ onClose, commands }) {
         className="w-full max-w-lg overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900"
       >
         <input
-          ref={inputRef}
           autoFocus
           value={filter}
           onChange={(e) => {

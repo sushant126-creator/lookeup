@@ -5,7 +5,7 @@ const ALL_SOURCES = ["wikipedia", "hackernews", "github", "books"];
 const MAX_HISTORY = 10;
 
 const systemTheme = () =>
-  window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light";
 
 export const useStore = create(
   persist(

@@ -11,7 +11,6 @@ import SettingsPanel from "./components/SettingsPanel";
 import RecentSearches from "./components/RecentSearches";
 import CommandPalette from "./components/CommandPalette";
 import Logo from "./components/Logo";
-
 import skeletonCard from "./components/SkeletonCard";
 export default function App() {
   const [query, setQuery] = useState("");
@@ -134,7 +133,7 @@ export default function App() {
           Search everything. Track nothing.
         </p>
 
-        <form onSubmit={handleSubmit}>
+       <form role="search" onSubmit={handleSubmit}>
           <input
             ref={searchRef}
             value={query}
@@ -146,6 +145,9 @@ export default function App() {
             className="mt-8 w-full rounded-full border border-gray-300 bg-transparent px-5 py-3 text-lg outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-700"
           />
         </form>
+        <p className="sr-only" aria-live="polite">
+  {hasSearched && !isFetching ? `${results.length} results found` : ""}
+</p>
 
         {!hasSearched && <RecentSearches onPick={pickHistory} />}
 
