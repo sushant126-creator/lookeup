@@ -13,13 +13,12 @@ export default function SettingsPanel() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label="Settings"
-        className="rounded-full border border-gray-300 px-3 py-1.5 text-sm transition hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
-      >
+className="rounded-full border border-white/30 px-3 py-1.5 text-sm text-white transition hover:bg-white/10"      >
         ⚙️
       </button>
 
       {open && (
-        <div className="absolute right-0 z-10 mt-2 w-56 rounded-xl border border-gray-200 bg-white p-4 shadow-lg dark:border-gray-700 dark:bg-gray-900">
+        <div className="absolute right-0 z-10 mt-2 w-56 rounded-xl border border-white/30 bg-white p-4 shadow-lg dark:border-gray-700 dark:bg-gray-900">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
             Sources
           </p>
